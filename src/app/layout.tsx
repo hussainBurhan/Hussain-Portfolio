@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Inter, Smooch_Sans } from "next/font/google";
 import "./globals.css";
 import { ChatWidget } from "@/components/ChatWidget";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
+const smooch = Smooch_Sans({ subsets: ["latin"], variable: "--font-smooch", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hussain-portfolio-three.vercel.app"),
@@ -18,7 +15,7 @@ export const metadata: Metadata = {
     title: "Hussain Burhanuddin · Senior AI/ML Engineer",
     description:
       "RAG pipelines, multi-agent systems, computer vision and production backends for clients like Fiserv, ESPN and Coinbase.",
-    images: ["/Hussain.png"],
+    images: ["/Hussain_1800x1800_bg_removed.png"],
   },
 };
 
@@ -28,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={bricolage.variable}>
+    <html lang="en" className={`${smooch.variable} ${inter.variable}`}>
       <body className="font-sans">
         {children}
         <ChatWidget />

@@ -70,3 +70,12 @@ export interface PortfolioData {
   certifications: Certification[];
   programs: Program[];
 }
+
+/** Content of the details dialog opened from a tile or card. */
+export interface Detail {
+  eyebrow: string;
+  title: string;
+  meta?: string;
+  points: { text: string; note?: string }[];
+  tags?: string[];
+}
