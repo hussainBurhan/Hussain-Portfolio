@@ -1,20 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-smooch), "Arial Narrow", sans-serif;
 
-  --color-canvas: #ecebe6;
-  --color-tile: #ffffff;
-  --color-ink: #141414;
-  --color-body: #45453f;
-  --color-muted: #7a7a74;
-  --color-line: #e2e1db;
-  --color-blue: #2f5bff;
-  --color-orange: #ff6a3d;
-  --color-lime: #c6f36b;
-  --color-live: #22c55e;
+  --color-paper: #ffffff;
+  --color-card: #e8e8e8;
+  --color-ink: #1c1c1c;
+  --color-body: #595959;
+  /* The reference blue (#5476cc) a shade darker, so small white text passes AA. */
+  --color-blue: #5272c4;
+  --color-sun: #fff34f;
+}
 
-  --radius-tile: 26px;
+:root {
+  /* Fluid unit: the design is drawn at 1440px, so sizes scale with the
+     viewport and stop growing once the page reaches its 1600px maximum. */
+  --u: min(1vw, 16px);
+  /* White margin around the page. */
+  --frame: clamp(10px, calc(var(--u) * 2.2), 36px);
 }
 
 @layer base {
@@ -23,24 +27,72 @@
   }
 
   body {
-    background-color: var(--color-canvas);
+    background-color: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
   }
 
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   ::selection {
-    background-color: var(--color-lime);
+    background-color: var(--color-sun);
     color: var(--color-ink);
   }
 
+  /* Two-tone ring, visible on white, blue, yellow and ink alike. */
   :focus-visible {
-    outline: 2px solid var(--color-blue);
-    outline-offset: 3px;
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
   }
 
   dialog::backdrop {
-    background: rgb(20 20 20 / 0.45);
-    backdrop-filter: blur(2px);
+    background: rgb(28 28 28 / 0.6);
+  }
+}
+
+@layer components {
+  /* Trims the line box to the capitals, so gaps are the same at every size. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.8;
+    text-transform: uppercase;
+    text-box: trim-both cap alphabetic;
+  }
+
+  .copy {
+    font-size: clamp(12px, calc(var(--u) * 1.08), 17px);
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .section-gap {
+    margin-top: clamp(72px, calc(var(--u) * 7), 112px);
+  }
+
+  .panel {
+    padding: clamp(48px, calc(var(--u) * 6), 96px) clamp(20px, calc(var(--u) * 2.8), 45px);
+  }
+
+  /* A heading's button or link that makes its whole card clickable. */
+  .stretched::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .stretched:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .stretched:focus-visible::after {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 4px #fff;
   }
 }
 
@@ -53,5 +105,7 @@
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }

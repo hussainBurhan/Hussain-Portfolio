@@ -20,14 +20,20 @@ export function ChatWidget() {
   const isLoading = status === "submitted" || status === "streaming";
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    endRef.current?.scrollIntoView({ block: "nearest" });
   }, [messages, isLoading]);
 
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
+
+  const close = () => {
+    setIsOpen(false);
+    launcherRef.current?.focus();
+  };
 
   const send = async (text: string) => {
     if (!text.trim() || isLoading) return;
@@ -36,29 +42,32 @@ export function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-3 right-3 z-50 flex flex-col items-end gap-3">
       <div
         role="dialog"
         aria-label="Chat about Hussain's experience"
         hidden={!isOpen}
-        className="flex h-[520px] max-h-[calc(100vh-110px)] w-[min(400px,calc(100vw-32px))] flex-col overflow-hidden rounded-tile bg-tile shadow-2xl ring-1 ring-black/5"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") close();
+        }}
+        className="flex h-[540px] max-h-[calc(100dvh-96px)] w-[min(400px,calc(100vw-24px))] flex-col overflow-hidden bg-paper shadow-2xl ring-1 ring-ink/10"
       >
-        <div className="flex items-center justify-between bg-ink px-5 py-4 text-white">
+        <div className="flex items-center justify-between bg-blue px-5 py-5 text-white">
           <div>
-            <p className="font-semibold">Ask about my work</p>
-            <p className="text-xs text-[#9a9a94]">AI assistant · answers from my résumé</p>
+            <p className="display tracking-normal text-[32px]">Ask about my work</p>
+            <p className="mt-3 text-xs">AI assistant · answers from my résumé</p>
           </div>
           <button
             type="button"
-            onClick={() => setIsOpen(false)}
+            onClick={close}
             aria-label="Close chat"
-            className="grid size-9 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-sun text-ink transition-colors hover:bg-white"
           >
             <X className="size-4" />
           </button>
         </div>
 
-        <div className="flex-1 space-y-3 overflow-y-auto bg-canvas/50 p-4" aria-live="polite">
+        <div className="flex-1 space-y-3 overflow-y-auto scroll-smooth p-4" aria-live="polite">
           {messages.length === 0 && (
             <div className="space-y-2 pt-2">
               <p className="text-sm text-body">Try one of these:</p>
@@ -67,7 +76,7 @@ export function ChatWidget() {
                   key={s}
                   type="button"
                   onClick={() => send(s)}
-                  className="block w-full rounded-2xl bg-tile px-4 py-2.5 text-left text-sm font-semibold ring-1 ring-line transition-colors hover:bg-lime"
+                  className="block w-full bg-card px-4 py-3 text-left text-sm font-medium transition-colors hover:bg-sun"
                 >
                   {s}
                 </button>
@@ -78,10 +87,10 @@ export function ChatWidget() {
           {messages.map((m) => (
             <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
-                className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                className={`max-w-[85%] whitespace-pre-wrap px-4 py-2.5 text-sm leading-relaxed ${
                   m.role === "user"
-                    ? "rounded-br-md bg-blue text-white"
-                    : "rounded-bl-md bg-tile text-ink ring-1 ring-line"
+                    ? "bg-blue text-white"
+                    : "bg-card text-ink"
                 }`}
               >
                 {m.parts.map((part, i) =>
@@ -93,14 +102,14 @@ export function ChatWidget() {
 
           {status === "submitted" && (
             <div className="flex justify-start">
-              <div className="rounded-2xl rounded-bl-md bg-tile px-4 py-2.5 text-sm text-muted ring-1 ring-line">
+              <div className="bg-card px-4 py-2.5 text-sm text-body">
                 <span className="animate-pulse">Thinking…</span>
               </div>
             </div>
           )}
 
           {error && (
-            <p className="rounded-2xl bg-orange/10 px-4 py-2.5 text-sm text-ink">
+            <p className="border-l-4 border-ink bg-card px-4 py-2.5 text-sm text-ink">
               The assistant isn&apos;t available right now. Email me instead.
             </p>
           )}
@@ -112,7 +121,7 @@ export function ChatWidget() {
             e.preventDefault();
             send(input);
           }}
-          className="flex gap-2 border-t border-line bg-tile p-3"
+          className="flex gap-2 border-t border-card p-3"
         >
           <input
             ref={inputRef}
@@ -120,13 +129,13 @@ export function ChatWidget() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask a question…"
             aria-label="Your question"
-            className="flex-1 rounded-full bg-canvas px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue/40"
+            className="min-w-0 flex-1 bg-card px-4 py-2.5 text-base placeholder:text-body sm:text-sm"
           />
           <button
             type="submit"
             disabled={isLoading || !input.trim()}
             aria-label="Send"
-            className="grid size-10 place-items-center rounded-full bg-ink text-white transition-opacity disabled:opacity-30"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-sun text-ink transition-colors disabled:bg-card disabled:text-body"
           >
             <ArrowUp className="size-4" />
           </button>
@@ -134,13 +143,15 @@ export function ChatWidget() {
       </div>
 
       <button
+        ref={launcherRef}
         type="button"
         onClick={() => setIsOpen((o) => !o)}
         aria-expanded={isOpen}
-        className="flex items-center gap-2 rounded-full bg-ink py-3 pl-4 pr-5 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5"
+        aria-label={isOpen ? "Close chat" : "Ask the AI assistant about me"}
+        title={isOpen ? undefined : "Ask about me"}
+        className="grid size-12 place-items-center rounded-full bg-ink md:size-14 text-sun shadow-lg transition-colors hover:bg-sun hover:text-ink"
       >
-        {isOpen ? <X className="size-5" /> : <MessageCircle className="size-5" />}
-        {isOpen ? "Close" : "Ask about me"}
+        {isOpen ? <X className="size-6" /> : <MessageCircle className="size-6" />}
       </button>
     </div>
   );
