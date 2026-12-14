@@ -1,174 +1,399 @@
 {
-  "hero": {
+  "profile": {
     "name": "Hussain Burhanuddin",
-    "title": "Software Engineer | AI and Machine Learning Developer",
+    "title": "Senior AI/ML Engineer",
+    "company": "Futurenostics",
     "location": "Islamabad, Pakistan",
+    "timezone": "Asia/Karachi",
     "email": "hussainburhan.inbox@gmail.com",
-    "phone": "+92-332-2568650",
-    "linkedin": "https://linkedin.com/in/hussainburhanuddin",
     "github": "https://github.com/hussainBurhan",
-    "summary": "Versatile and adaptable Software Engineer with a diverse skill set spanning AI/ML engineering, multi-agent systems, full-stack development, and cloud-native deployments. Proven ability to thrive in fast-paced, rapidly evolving environments by quickly learning new technologies, context-switching across complex projects, and delivering production-ready solutions end-to-end. Experienced in building advanced AI systems, scalable backend architectures, and modern frontend interfaces while collaborating across teams, mentoring junior developers, and driving high-impact initiatives from concept to deployment.",
-    "image": "/Hussain.png"
+    "linkedin": "https://www.linkedin.com/in/hussainburhanuddin/",
+    "image": "/Hussain.png",
+    "headline": "I build AI that *ships*, not demos.",
+    "intro": "I build AI systems that have to work in production: RAG pipelines, multi-agent workflows, computer vision services and the backends that carry them. In four years I've gone from running WordPress sites to Senior AI/ML Engineer, building for clients like Fiserv, ESPN and Coinbase.",
+    "availability": "Open to roles"
   },
+  "stats": [
+    { "value": "4+", "label": "Years shipping software", "tone": "blue" },
+    { "value": "70%", "label": "Faster estimates at Fiserv", "tone": "orange" },
+    { "value": "15+", "label": "Projects shipped", "tone": "plain" }
+  ],
+  "projects": [
+    {
+      "slug": "fiserv",
+      "name": "Fiserv AI Estimation Portal",
+      "client": "Fiserv",
+      "company": "Futurenostics",
+      "role": "Senior AI Engineer",
+      "tag": "RAG · Agents · Enterprise",
+      "featured": true,
+      "summary": "RAG assistants and agentic workflows over multi-source data, behind an RBAC portal. Cut estimation turnaround by 70% and scope document generation by 65%.",
+      "highlights": [
+        "Architected RAG-enabled AI assistants and agentic workflows using multi-source retrieval, including XML schemas, to drive operational automation.",
+        "Built a role-based access control web portal in Angular, FastAPI and PostgreSQL for clients and internal teams, cutting estimation turnaround by 70% and speeding up scope document generation by 65%.",
+        "Engineered end-to-end AI document generation pipelines and CI/CD with Harness.",
+        "Integrated RLHF and Explainable AI to keep improving estimation accuracy with clear algorithmic transparency.",
+        "Kept every AI deployment within strict financial data protection standards."
+      ],
+      "stack": ["Angular", "FastAPI", "PostgreSQL", "RAG", "RLHF", "Harness CI/CD"]
+    },
+    {
+      "slug": "ai-health-writer",
+      "name": "AI Health Writer",
+      "client": "Healthcare research platform",
+      "company": "Futurenostics",
+      "role": "Lead AI Engineer (solo)",
+      "tag": "Multi-agent · Hybrid RAG",
+      "featured": true,
+      "summary": "Full-stack MVP with a LangChain multi-agent system for research, citation checking and style imitation, plus a 'Devil's Advocate' persona that scores medical claims.",
+      "highlights": [
+        "Architected and delivered the full-stack MVP alone, on FastAPI and React with PostgreSQL and MongoDB.",
+        "Engineered a LangChain multi-agent system for research orchestration, copywriting style imitation and citation verification.",
+        "Built a hybrid RAG pipeline combining semantic and keyword search, with FAISS and MinIO document storage.",
+        "Shipped a chat UI with document tagging so users can point generation at specific research segments.",
+        "Designed adversarial personas such as 'Devil's Advocate' that critique healthcare claims and give confidence scores from verified literature."
+      ],
+      "stack": ["LangChain", "FAISS", "MinIO", "OpenAI", "FastAPI", "React", "PostgreSQL", "MongoDB"]
+    },
+    {
+      "slug": "optikka-espn",
+      "name": "ESPN Athlete Imaging",
+      "client": "Optikka × ESPN",
+      "company": "Futurenostics",
+      "role": "Software Engineer, Cloud & CV",
+      "tag": "Computer vision · Serverless",
+      "featured": true,
+      "summary": "Serverless pipeline that turns source photos into broadcast-ready athlete multi-shot sequences, with body tracking and generated backgrounds.",
+      "highlights": [
+        "Developed a serverless image processing architecture on AWS that generates athlete multi-shot sequences for ESPN.",
+        "Integrated OpenCV and MediaPipe for high-precision body tracking and image manipulation.",
+        "Deployed compute on AWS Lambda, Fargate and EC2, tuned for high-traffic media processing.",
+        "Used generative models such as DALL·E and Nano Banana to replace athlete backgrounds for broadcast assets.",
+        "Set up GitHub Actions CI/CD for the containerised vision services."
+      ],
+      "stack": ["OpenCV", "MediaPipe", "AWS Lambda", "Fargate", "EC2", "DALL·E", "GitHub Actions"]
+    },
+    {
+      "slug": "lunarscan",
+      "name": "LunarScan",
+      "client": "Security SaaS",
+      "company": "Futurenostics",
+      "role": "Full Stack Developer",
+      "tag": "Security · Async scanning",
+      "featured": true,
+      "summary": "Vulnerability dashboard and parallel scanning engine built on Nuclei, with a subdomain crawler that maps a site's whole attack surface.",
+      "highlights": [
+        "Architected a React security dashboard showing real-time threat analysis, KPIs and vulnerability metrics.",
+        "Engineered an asynchronous scanning engine with FastAPI, Nuclei and Python multi-threading for parallel assessments.",
+        "Built a crawler on third-party APIs that discovers subdomains to calculate site-wide threat surface.",
+        "Owned the database end to end: ERD design, PostgreSQL, and Alembic/SQLAlchemy migrations.",
+        "Fixed critical integration bugs in the Stripe payment flow."
+      ],
+      "stack": ["React", "FastAPI", "Nuclei", "PostgreSQL", "Alembic", "Stripe"]
+    },
+    {
+      "slug": "ecrew",
+      "name": "ecrew.ai Sales Forecasting",
+      "client": "ecrew.ai",
+      "company": "Techbaltoro",
+      "role": "ML & Full Stack Engineer",
+      "tag": "Forecasting · Explainable AI",
+      "featured": true,
+      "summary": "Amazon sales prediction with XGBoost and LightGBM, explained with SHAP and tracked in MLflow, served through an async FastAPI and Celery backend.",
+      "highlights": [
+        "Engineered a sales prediction engine for the Amazon marketplace with XGBoost and LightGBM.",
+        "Used SHAP values so stakeholders can see why the model predicts what it does.",
+        "Ran the MLOps lifecycle in MLflow: experiments, metrics and model artifacts.",
+        "Built an async backend on FastAPI, Celery and Redis for long-running jobs and caching.",
+        "Shipped a React analytics dashboard on the Keepa API, with Supabase, MinIO, Railway and Vercel underneath."
+      ],
+      "stack": ["XGBoost", "LightGBM", "SHAP", "MLflow", "FastAPI", "Celery", "Redis", "Supabase"]
+    },
+    {
+      "slug": "aedi",
+      "name": "AEDI Geo-Spatial RAG",
+      "client": "AEDI",
+      "company": "Futurenostics",
+      "role": "AI Engineer (Geo-Spatial)",
+      "tag": "Geo-spatial · LLM reports",
+      "featured": false,
+      "summary": "Retrieves zoning bylaws and parcel rules from PostGIS and writes land-feasibility reports with GPT-4.",
+      "highlights": [
+        "Built a geo-spatial RAG pipeline over zoning bylaws and land parcel regulations in PostgreSQL and PostGIS.",
+        "Engineered a LangChain and GPT-4 feasibility report generator for land use and construction.",
+        "Ran ETL for large geo-spatial datasets into a FAISS vector index.",
+        "Turned raw spatial coordinates into readable regulatory compliance reports."
+      ],
+      "stack": ["PostGIS", "PostgreSQL", "LangChain", "GPT-4", "FAISS"]
+    },
+    {
+      "slug": "salesforce-mcp",
+      "name": "Salesforce MCP Server",
+      "client": "Internal tool",
+      "company": "Futurenostics",
+      "role": "AI Tools Developer",
+      "tag": "MCP · Claude",
+      "featured": false,
+      "summary": "Model Context Protocol server that lets Claude Desktop read and update Salesforce records in plain language.",
+      "highlights": [
+        "Architected an MCP server, built with Claude Code, connecting Claude Desktop to Salesforce CRM.",
+        "Lets users run CRUD operations on Salesforce data in natural language, cutting manual record updates."
+      ],
+      "stack": ["MCP", "Claude", "Salesforce"]
+    },
+    {
+      "slug": "diversify",
+      "name": "Diversify Logistics",
+      "client": "Diversify",
+      "company": "Futurenostics",
+      "role": "Backend & AI Engineer",
+      "tag": "OCR · Shipping APIs",
+      "featured": false,
+      "summary": "OCR for shipment labels plus one FastAPI backend for FedEx, UPS and USPS, on DynamoDB with Playwright report scrapers.",
+      "highlights": [
+        "Built a Pytesseract OCR pipeline that reads shipment labels, cutting manual data entry.",
+        "Unified FedEx, UPS, USPS and other carriers behind one FastAPI backend for label generation.",
+        "Designed PynamoDB schemas on AWS DynamoDB and handled data migrations under high concurrency.",
+        "Automated logistics reporting with Playwright scrapers across carrier portals.",
+        "Implemented OAuth and social sign-in, and managed assets with Boto3 and S3."
+      ],
+      "stack": ["Pytesseract", "FastAPI", "DynamoDB", "Playwright", "AWS S3"]
+    },
+    {
+      "slug": "polaris",
+      "name": "Polaris i/o",
+      "client": "Polaris i/o",
+      "company": "Futurenostics",
+      "role": "Full Stack Developer",
+      "tag": "React · Node · FastAPI",
+      "featured": false,
+      "summary": "Figma-to-React build with Redux state, plus Node.js and FastAPI services on Prisma and PostgreSQL.",
+      "highlights": [
+        "Turned high-fidelity Figma designs into responsive React components with MUI.",
+        "Implemented Redux for consistent state across complex workflows.",
+        "Built backend services in Node.js and FastAPI using Prisma with PostgreSQL.",
+        "Standardised the REST API with DTOs."
+      ],
+      "stack": ["React", "Redux", "MUI", "Node.js", "FastAPI", "Prisma"]
+    },
+    {
+      "slug": "coinbase",
+      "name": "Coinbase Trading Bot",
+      "client": "Coinbase",
+      "company": "Futurenostics",
+      "role": "Software Engineer",
+      "tag": "Conversational AI · gRPC",
+      "featured": false,
+      "summary": "Conversational bot on Dialogflow and gRPC for cryptocurrency trading interactions.",
+      "highlights": [
+        "Developed an AI conversational bot with Google Dialogflow and gRPC for crypto trading interactions.",
+        "Engineered low-latency communication between the bot and platform services for real-time transaction updates."
+      ],
+      "stack": ["Dialogflow", "gRPC"]
+    },
+    {
+      "slug": "admin-bot",
+      "name": "Admin Bot",
+      "client": "Internal tool",
+      "company": "Futurenostics",
+      "role": "AI Automation Engineer",
+      "tag": "Agents · n8n",
+      "featured": false,
+      "summary": "Internal admin agent on n8n and Gemini that manages system configuration through chat, with a React dashboard.",
+      "highlights": [
+        "Designed an internal admin agent with n8n and Google Gemini for managing system configuration by conversation.",
+        "Built a React dashboard to monitor agent activity.",
+        "Let the bot securely query, update and insert configuration data in protected environments."
+      ],
+      "stack": ["n8n", "Gemini", "React"]
+    },
+    {
+      "slug": "lead-gen",
+      "name": "Lead Generation Engine",
+      "client": "Internal tool",
+      "company": "Futurenostics",
+      "role": "Workflow Engineer",
+      "tag": "Automation · n8n",
+      "featured": false,
+      "summary": "End-to-end n8n pipeline that pulls leads from LinkedIn via Apify, verifies them with Apollo.io and triggers outreach.",
+      "highlights": [
+        "Engineered an n8n lead generation engine extracting LinkedIn and company data through Apify.",
+        "Integrated Airtable for lead management and Apollo.io for contact verification.",
+        "Triggered personalised email sequences from dynamic lead criteria."
+      ],
+      "stack": ["n8n", "Apify", "Airtable", "Apollo.io"]
+    },
+    {
+      "slug": "repairitpro",
+      "name": "RepairItPro Invoices",
+      "client": "RepairItPro",
+      "company": "Futurenostics",
+      "role": "Machine Learning Engineer",
+      "tag": "OCR · ML",
+      "featured": false,
+      "summary": "Invoice processing with Pytesseract and a custom scikit-learn model that maps varied layouts to structured fields.",
+      "highlights": [
+        "Built automated invoice processing with Pytesseract OCR and scikit-learn.",
+        "Trained a custom model mapping unstructured invoice text from diverse layouts to database fields."
+      ],
+      "stack": ["Pytesseract", "scikit-learn"]
+    },
+    {
+      "slug": "returns-tracker",
+      "name": "Returns Tracker",
+      "client": "Amazon sellers",
+      "company": "Techbaltoro",
+      "role": "Lead Developer (Mobile & Backend)",
+      "tag": "Flutter · FastAPI",
+      "featured": false,
+      "summary": "Cross-platform Flutter app with LPN scanning for managing Amazon customer returns.",
+      "highlights": [
+        "Developed a Flutter and FastAPI app for managing Amazon customer returns.",
+        "Added LPN scanning to identify and track returned inventory quickly.",
+        "Pulled product data from the Keepa API and logged returns to Google Sheets in real time."
+      ],
+      "stack": ["Flutter", "FastAPI", "Keepa API", "Google Sheets"]
+    },
+    {
+      "slug": "fba-calculator",
+      "name": "FBA Calculator",
+      "client": "Amazon sellers",
+      "company": "Techbaltoro",
+      "role": "Full Stack Extension Developer",
+      "tag": "Browser extension · BigQuery",
+      "featured": false,
+      "summary": "Browser extension that calculates Amazon FBA margins, fees and ROI in real time, backed by BigQuery.",
+      "highlights": [
+        "Built a React and FastAPI browser tool for real-time FBA margins, fees and ROI.",
+        "Used Google BigQuery as the warehouse for competitive marketplace insights."
+      ],
+      "stack": ["React", "FastAPI", "BigQuery"]
+    },
+    {
+      "slug": "pepsi",
+      "name": "Pepsi Data Validation",
+      "client": "Pepsi",
+      "company": "Convergent Business Technologies",
+      "role": "Data Analyst (contract)",
+      "tag": "Data · ETL",
+      "featured": false,
+      "summary": "Automated Python validation and ETL for large supply-chain datasets.",
+      "highlights": [
+        "Engineered automated Python data validation, cutting manual audit time.",
+        "Ran ETL with Excel and Python into structured formats for corporate reporting.",
+        "Kept enterprise inventory and sales records consistent across high-volume data."
+      ],
+      "stack": ["Python", "Excel"]
+    },
+    {
+      "slug": "oxbridge-web",
+      "name": "Oxbridge Web Platforms",
+      "client": "Oxbridge & Chotay Karsaaz",
+      "company": "Oxbridge Innovative Solutions",
+      "role": "Web Developer & Administrator",
+      "tag": "WordPress · WooCommerce",
+      "featured": false,
+      "summary": "Ran high-traffic WordPress and WooCommerce sites at 99.9% uptime.",
+      "highlights": [
+        "Managed high-traffic WordPress sites for Oxbridge and Chotay Karsaaz at 99.9% uptime.",
+        "Redesigned layouts and UI for brand consistency and mobile responsiveness.",
+        "Built WooCommerce catalogs, payment configuration and checkout.",
+        "Ran security audits and performance tuning, improving load speed and SEO."
+      ],
+      "stack": ["WordPress", "WooCommerce"]
+    },
+    {
+      "slug": "python-workshop",
+      "name": "Python Workshop",
+      "client": "Oxbridge",
+      "company": "Oxbridge Innovative Solutions",
+      "role": "Lead Instructor",
+      "tag": "Teaching",
+      "featured": false,
+      "summary": "Designed and taught a two-month Python course, from core syntax to intermediate development.",
+      "highlights": [
+        "Designed and ran a two-month Python curriculum.",
+        "Led hands-on labs on debugging, modular programming and data structures.",
+        "Assessed students through project-based work."
+      ],
+      "stack": ["Python"]
+    }
+  ],
   "experience": [
     {
       "company": "Futurenostics",
-      "role": "Software Engineer",
-      "startDate": "Apr 2024",
-      "endDate": "Present",
-      "location": "Islamabad",
-      "achievements": [],
-      "responsibilities": [
-        "Developed multi-AI agent systems using CrewAI and LangChain to automate complex workflows, enhance reasoning, and coordinate distributed agent tasks.",
-        "Built RAG pipelines leveraging LangChain, Pinecone, FAISS, and Milvus for high-performance semantic search and knowledge-augmented LLM applications.",
-        "Worked with leading LLMs (OpenAI, Gemini, Claude) for generative AI, conversational systems, and fine-tuned task-specific agent behavior.",
-        "Designed computer vision pipelines using OpenCV, YOLO, MTCNN, and MediaPipe Pose for player image analysis, extracting body/facial landmarks, and enabling prompt-based background generation and image editing.",
-        "Implemented OCR workflows using PyTesseract to extract structured invoice data for accounting and automation systems.",
-        "Built production-grade backend APIs with FastAPI and Django, integrated external services, and implemented Celery + Redis for asynchronous task processing; managed databases and migrations using SQLAlchemy + Alembic.",
-        "Delivered full-stack features using React, including dashboards and data visualizations with React Charts, while optimizing data pipelines, caching, and overall system performance.",
-        "Managed cloud-native deployments using AWS Lambda, EC2, Fargate, and SageMaker; containerized models with Docker; set up CI/CD with GitHub Actions; and deployed apps on Railway and Vercel.",
-        "Led the hiring, evaluation, and training of AI/ML talent, conducting interviews, building training paths, and mentoring trainees to production-level competence."
-      ],
-      "projects": []
+      "role": "Senior AI/ML Engineer",
+      "progression": ["Associate Software Engineer", "Software Engineer", "Senior AI/ML Engineer"],
+      "start": "Apr 2024",
+      "end": "Present",
+      "location": "Islamabad, on-site",
+      "summary": "Promoted twice. AI, cloud and full-stack work for clients including Fiserv, Optikka/ESPN, Coinbase, LunarScan and Diversify."
     },
     {
-      "company": "Techbaltoro (Freelancing)",
-      "role": "Software Engineer",
-      "startDate": "Dec 2024",
-      "endDate": "Present",
+      "company": "Techbaltoro",
+      "role": "AI Software Engineer",
+      "start": "Dec 2024",
+      "end": "Jul 2026",
+      "location": "Islamabad, hybrid",
+      "summary": "ecrew.ai sales forecasting, a Flutter returns-tracking app and an Amazon FBA profitability extension."
+    },
+    {
+      "company": "Convergent Business Technologies",
+      "role": "Data Engineer",
+      "start": "Apr 2024",
+      "end": "Dec 2024",
       "location": "Islamabad",
-      "achievements": [],
-      "responsibilities": [
-        "Architected and developed internal automation tools and workflows, including pipelines for supplier feed/stock processing, while designing the company-wide database architecture and ERDs using BigQuery.",
-        "Built an AI application for e-commerce, training ML models with Scikit-Learn for Amazon product hunting and implementing explainable AI insights using SHAP.",
-        "Delivered full-stack features using React on frontend and FastAPI on backend across multiple tools, ensuring performant APIs and smooth user experiences.",
-        "Developed a Flutter + FastAPI mobile application for scanning and managing returned Amazon products, integrating barcode scanning and real-time inventory tracking.",
-        "Created a Chrome extension for FBA/FMB profit calculations, incorporating scraping, Keepa integration, and backend processing via FastAPI."
-      ],
-      "projects": []
+      "summary": "CGAP fellowship in analytics, BI and SQL; data validation and ETL for Pepsi."
     },
     {
       "company": "Oxbridge Innovative Solutions",
       "role": "Design Engineer",
-      "startDate": "Dec 2022",
-      "endDate": "Apr 2024",
+      "start": "Apr 2022",
+      "end": "Apr 2024",
       "location": "Islamabad",
-      "achievements": [],
-      "responsibilities": [
-        "Maintained and optimized client websites built in WordPress, improved UI responsiveness and site performance.",
-        "Delivered hands-on workshops and training in Python and robotics, teaching students fundamentals of automation and IoT.",
-        "Led the video production team, overseeing educational content creation, editing workflows, and publishing schedules."
-      ],
-      "projects": []
-    },
-    {
-      "company": "Convergent Business Technologies (Training Leading to Job)",
-      "role": "Convergent Graduate Academy Program",
-      "startDate": "Feb 2024",
-      "endDate": "Dec 2024",
-      "location": "Islamabad",
-      "achievements": [],
-      "responsibilities": [
-        "Completed 6-month graduate training in SQL, Python (CS50), ML (ISLP), data warehousing, BI (Power BI), Design principles and data modelling principles.",
-        "Automated repetitive data validation tasks using Pandas, Python scripting, and BigQuery; improved reliability and speed of QA processes.",
-        "Supported Pepsi client project as part of the data quality team, ensuring clean and verified datasets for BI reports and dashboards built with Power BI."
-      ],
-      "projects": []
-    },
-    {
-      "company": "PIAIC - AI & Python Program (Training)",
-      "role": "Certified Agentic & Robotic AI Engineer",
-      "startDate": "Jun 2025",
-      "endDate": "Present",
-      "location": "Islamabad",
-      "achievements": [],
-      "responsibilities": [
-        "Learned Python fundamentals, OOP, asynchronous programming, including coroutines, websockets, async/await, and multithreading; successfully cleared the Python Level 1 exam.",
-        "Gained hands-on experience with the OpenAI SDK, building agents, tools, and advanced AI interaction patterns, including agent cloning and task automation.",
-        "Practiced modern AI development workflows using the Gemini CLI, creating and testing AI-powered applications through prompt engineering and code generation."
-      ],
-      "projects": []
-    }
-  ],
-  "achievements": [
-    "Multi AI agent systems with Crewai – DeepLearning.ai",
-    "Supervised Machine Learning: Regression and Classification – DeepLearning.ai",
-    "JavaScript Algorithms and Data Structures – FreeCodeCamp",
-    "Responsive Web Design – FreeCodeCamp"
-  ],
-  "education": [
-    {
-      "degree": "Bachelor of Engineering Mechatronics",
-      "institution": "Air University, Islamabad",
-      "location": "Islamabad",
-      "startDate": "Sep 2019",
-      "endDate": "Jun 2023"
+      "summary": "Ran WordPress and WooCommerce sites, and taught a two-month Python course."
     }
   ],
   "skills": {
-    "frontend_ui": [
-      "JavaScript",
-      "TypeScript",
-      "React",
-      "Tailwind CSS",
-      "Material UI",
-      "Redux",
-      "Zustand",
-      "React Charts"
-    ],
-    "backend_devops": [
-      "Python",
-      "FastAPI",
-      "Django",
-      "Pydantic",
-      "SQLAlchemy",
-      "Alembic",
-      "Celery",
-      "Uvicorn",
-      "Asyncio",
-      "OAuth2 / JWT",
-      "Firebase Auth",
-      "Pytest",
-      "Docker",
-      "Git",
-      "Github Actions",
-      "Railway",
-      "Vercel",
-      "AWS (S3, DynamoDB, EC2, Fargate, Lambda, CloudWatch, Step Functions, Sagemaker)",
-      "GCP (BigQuery, Firebase, Google Sheets API)"
-    ],
-    "ai_ml": [
-      "Langchain",
-      "LangGraph",
-      "Crew AI",
-      "Tensorflow",
-      "PyTorch",
-      "Scikit-Learn",
-      "Hugging Face Transformers",
-      "XGBoost",
-      "Pandas",
-      "Numpy",
-      "NLTK",
-      "Openai SDK",
-      "MLFlow",
-      "DVC",
-      "OpenCV",
-      "YOLO",
-      "Pytesseract OCR",
-      "N8N",
-      "LangSmith"
-    ],
-    "databases_tools": [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Supabase",
-      "Minio",
-      "Redis",
-      "Pinecone",
-      "FAISS",
-      "Milvus",
-      "Chroma"
-    ]
-  }
+    "AI & ML": ["LangChain", "CrewAI", "RAG", "FAISS", "OpenAI", "Gemini", "Claude / MCP", "XGBoost", "LightGBM", "SHAP", "MLflow", "scikit-learn", "OpenCV", "MediaPipe"],
+    "Backend": ["Python", "FastAPI", "Node.js", "Celery", "Redis", "gRPC", "SQLAlchemy", "Prisma"],
+    "Frontend": ["React", "Redux", "MUI", "Angular", "Flutter"],
+    "Data & Cloud": ["PostgreSQL", "PostGIS", "MongoDB", "DynamoDB", "BigQuery", "Supabase", "AWS", "Docker", "GitHub Actions"],
+    "Automation": ["n8n", "Playwright", "Apify", "Airtable"]
+  },
+  "education": [
+    { "degree": "B.E. Mechatronics", "institution": "Air University, Islamabad", "start": "2019", "end": "2023", "note": "CGPA 3.38" },
+    { "degree": "A Levels", "institution": "Southshore College, Karachi", "start": "2020", "end": "2022" },
+    { "degree": "O Levels", "institution": "Avicenna, Karachi", "start": "2017", "end": "2020" }
+  ],
+  "certifications": [
+    { "name": "Multi-Agent Systems with CrewAI", "issuer": "DeepLearning.AI" },
+    { "name": "Retrieval Augmented Generation (RAG)", "issuer": "DeepLearning.AI" },
+    { "name": "Attention in Transformers: Concepts and Code in PyTorch", "issuer": "DeepLearning.AI" },
+    { "name": "Supervised Machine Learning: Regression and Classification", "issuer": "DeepLearning.AI" },
+    { "name": "1 Million AI Prompters", "issuer": "Dubai Future Foundation" },
+    { "name": "Data Science Job Simulation", "issuer": "British Airways · Forage" },
+    { "name": "Artificial Intelligence Job Simulation", "issuer": "Cognizant · Forage" },
+    { "name": "NLP in Python", "issuer": "MindLuster" },
+    { "name": "JavaScript Algorithms and Data Structures", "issuer": "freeCodeCamp" },
+    { "name": "Responsive Web Design", "issuer": "freeCodeCamp" }
+  ],
+  "programs": [
+    {
+      "name": "PIAIC — Agentic AI Specialist",
+      "highlights": [
+        "Built autonomous agents with the OpenAI SDK and Gemini API: function calling, multi-agent orchestration and memory.",
+        "Practised spec-driven development with Spec-kit and Gemini CLI.",
+        "Certified in Core Python (Level 1)."
+      ]
+    },
+    {
+      "name": "CGAP — Associate Data Analyst & Developer",
+      "highlights": [
+        "Six-month technical fellowship in analytics, software engineering and BI.",
+        "Covered Harvard's CS50 and Introduction to Statistical Learning (ISLR).",
+        "SQL, data modelling, Tableau dashboards and Scrum."
+      ]
+    }
+  ]
 }

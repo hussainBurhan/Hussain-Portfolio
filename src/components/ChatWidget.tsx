@@ -2,138 +2,146 @@
 
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
+import { ArrowUp, MessageCircle, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Bot, MessageSquare, Send, X } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+const SUGGESTIONS = [
+  "What has he built with RAG?",
+  "Tell me about the Fiserv project",
+  "Which clouds has he deployed on?",
+];
 
 export function ChatWidget() {
-    const [isOpen, setIsOpen] = useState(false);
-    const { messages, sendMessage, status } = useChat({
-        transport: new DefaultChatTransport({
-            api: '/api/chat',
-        }),
-    });
-    const isLoading = status === "submitted" || status === "streaming";
-    const [input, setInput] = useState("");
-    const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const { messages, sendMessage, status, error } = useChat({
+    transport: new DefaultChatTransport({ api: "/api/chat" }),
+  });
+  const isLoading = status === "submitted" || status === "streaming";
+  const endRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
-    const scrollToBottom = () => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    };
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isLoading]);
 
-    useEffect(() => {
-        scrollToBottom();
-    }, [messages]);
+  useEffect(() => {
+    if (isOpen) inputRef.current?.focus();
+  }, [isOpen]);
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setInput(e.target.value);
-    };
+  const send = async (text: string) => {
+    if (!text.trim() || isLoading) return;
+    setInput("");
+    await sendMessage({ text });
+  };
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!input.trim()) return;
-
-        await sendMessage({
-            text: input,
-        });
-        setInput("");
-    };
-
-    return (
-        <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end">
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 20, scale: 0.95 }}
-                        transition={{ duration: 0.2 }}
-                        className="mb-4 w-[350px] sm:w-[400px] h-[500px] bg-background border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden"
-                    >
-                        {/* Header */}
-                        <div className="p-4 bg-primary text-primary-foreground flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                                <Bot className="w-5 h-5" />
-                                <h3 className="font-semibold">Chat with my Resume</h3>
-                            </div>
-                            <button
-                                onClick={() => setIsOpen(false)}
-                                className="p-1 hover:bg-primary-foreground/10 rounded-full transition-colors"
-                            >
-                                <X className="w-5 h-5" />
-                            </button>
-                        </div>
-
-                        {/* Messages */}
-                        <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                            {messages.length === 0 && (
-                                <div className="text-center text-muted-foreground mt-8">
-                                    <p className="text-sm">Hi! I'm an AI assistant.</p>
-                                    <p className="text-sm">Ask me anything about Hussain's experience!</p>
-                                </div>
-                            )}
-                            {messages.map((m: any) => (
-                                <div
-                                    key={m.id}
-                                    className={`flex ${m.role === "user" ? "justify-end" : "justify-start"
-                                        }`}
-                                >
-                                    <div
-                                        className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${m.role === "user"
-                                            ? "bg-primary text-primary-foreground rounded-br-none"
-                                            : "bg-muted text-foreground rounded-bl-none"
-                                            }`}
-                                    >
-                                        {m.parts?.map((part: any, idx: number) => (
-                                            part.type === 'text' ? (
-                                                <span key={idx}>{part.text}</span>
-                                            ) : null
-                                        ))}
-                                    </div>
-                                </div>
-                            ))}
-                            {isLoading && (
-                                <div className="flex justify-start">
-                                    <div className="bg-muted text-foreground rounded-2xl rounded-bl-none px-4 py-2 text-sm">
-                                        <span className="animate-pulse">Thinking...</span>
-                                    </div>
-                                </div>
-                            )}
-                            <div ref={messagesEndRef} />
-                        </div>
-
-                        {/* Input */}
-                        <form onSubmit={handleSubmit} className="p-4 border-t border-border bg-background">
-                            <div className="flex gap-2">
-                                <input
-                                    value={input}
-                                    onChange={handleInputChange}
-                                    placeholder="Ask a question..."
-                                    className="flex-1 px-4 py-2 rounded-full border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
-                                />
-                                <button
-                                    type="submit"
-                                    disabled={isLoading || !input.trim()}
-                                    className="p-2 bg-primary text-primary-foreground rounded-full hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                                >
-                                    <Send className="w-4 h-4" />
-                                </button>
-                            </div>
-                        </form>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-
-            {/* Toggle Button */}
-            <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => setIsOpen(!isOpen)}
-                className="p-4 bg-primary text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-shadow"
-            >
-                {isOpen ? <X className="w-6 h-6" /> : <MessageSquare className="w-6 h-6" />}
-            </motion.button>
+  return (
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
+      <div
+        role="dialog"
+        aria-label="Chat about Hussain's experience"
+        hidden={!isOpen}
+        className="flex h-[520px] max-h-[calc(100vh-110px)] w-[min(400px,calc(100vw-32px))] flex-col overflow-hidden rounded-tile bg-tile shadow-2xl ring-1 ring-black/5"
+      >
+        <div className="flex items-center justify-between bg-ink px-5 py-4 text-white">
+          <div>
+            <p className="font-semibold">Ask about my work</p>
+            <p className="text-xs text-[#9a9a94]">AI assistant · answers from my résumé</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label="Close chat"
+            className="grid size-9 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+          >
+            <X className="size-4" />
+          </button>
         </div>
-    );
+
+        <div className="flex-1 space-y-3 overflow-y-auto bg-canvas/50 p-4" aria-live="polite">
+          {messages.length === 0 && (
+            <div className="space-y-2 pt-2">
+              <p className="text-sm text-body">Try one of these:</p>
+              {SUGGESTIONS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => send(s)}
+                  className="block w-full rounded-2xl bg-tile px-4 py-2.5 text-left text-sm font-semibold ring-1 ring-line transition-colors hover:bg-lime"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {messages.map((m) => (
+            <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+              <div
+                className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                  m.role === "user"
+                    ? "rounded-br-md bg-blue text-white"
+                    : "rounded-bl-md bg-tile text-ink ring-1 ring-line"
+                }`}
+              >
+                {m.parts.map((part, i) =>
+                  part.type === "text" ? <span key={i}>{part.text}</span> : null,
+                )}
+              </div>
+            </div>
+          ))}
+
+          {status === "submitted" && (
+            <div className="flex justify-start">
+              <div className="rounded-2xl rounded-bl-md bg-tile px-4 py-2.5 text-sm text-muted ring-1 ring-line">
+                <span className="animate-pulse">Thinking…</span>
+              </div>
+            </div>
+          )}
+
+          {error && (
+            <p className="rounded-2xl bg-orange/10 px-4 py-2.5 text-sm text-ink">
+              The assistant isn&apos;t available right now. Email me instead.
+            </p>
+          )}
+          <div ref={endRef} />
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            send(input);
+          }}
+          className="flex gap-2 border-t border-line bg-tile p-3"
+        >
+          <input
+            ref={inputRef}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask a question…"
+            aria-label="Your question"
+            className="flex-1 rounded-full bg-canvas px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue/40"
+          />
+          <button
+            type="submit"
+            disabled={isLoading || !input.trim()}
+            aria-label="Send"
+            className="grid size-10 place-items-center rounded-full bg-ink text-white transition-opacity disabled:opacity-30"
+          >
+            <ArrowUp className="size-4" />
+          </button>
+        </form>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => setIsOpen((o) => !o)}
+        aria-expanded={isOpen}
+        className="flex items-center gap-2 rounded-full bg-ink py-3 pl-4 pr-5 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5"
+      >
+        {isOpen ? <X className="size-5" /> : <MessageCircle className="size-5" />}
+        {isOpen ? "Close" : "Ask about me"}
+      </button>
+    </div>
+  );
 }

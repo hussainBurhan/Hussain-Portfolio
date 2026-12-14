@@ -1,52 +1,72 @@
-export interface Hero {
+export interface Profile {
   name: string;
   title: string;
+  company: string;
   location: string;
+  timezone: string;
   email: string;
-  linkedin: string;
   github: string;
-  summary: string;
-  image?: string;
-  phone?: string;
+  linkedin: string;
+  image: string;
+  headline: string;
+  intro: string;
+  availability?: string;
 }
 
-export interface Experience {
+export interface Stat {
+  value: string;
+  label: string;
+  tone: "blue" | "orange" | "plain";
+}
+
+export interface Project {
+  slug: string;
+  name: string;
+  client: string;
   company: string;
   role: string;
-  startDate: string;
-  endDate: string;
-  location: string;
-  achievements: string[];
-  responsibilities?: string[];
-  projects?: {
-    name: string;
-    details: string[];
-  }[];
+  tag: string;
+  featured: boolean;
+  summary: string;
+  highlights: string[];
+  stack: string[];
 }
 
-
+export interface Job {
+  company: string;
+  role: string;
+  progression?: string[];
+  start: string;
+  end: string;
+  location: string;
+  summary: string;
+}
 
 export interface Education {
   degree: string;
   institution: string;
-  location: string;
-  startDate: string;
-  endDate: string;
+  start: string;
+  end: string;
+  note?: string;
 }
 
-export interface Skills {
-  frontend_ui: string[];
-  backend_devops: string[];
-  ai_ml: string[];
-  databases_tools: string[];
-  // Allow for dynamic keys if needed, but strict typing is better for now
-  [key: string]: string[];
+export interface Certification {
+  name: string;
+  issuer: string;
+}
+
+export interface Program {
+  name: string;
+  highlights: string[];
 }
 
 export interface PortfolioData {
-  hero: Hero;
-  experience: Experience[];
-  achievements: string[];
+  profile: Profile;
+  stats: Stat[];
+  projects: Project[];
+  experience: Job[];
+  skills: Record<string, string[]>;
   education: Education[];
-  skills: Skills;
+  certifications: Certification[];
+  programs: Program[];
 }
