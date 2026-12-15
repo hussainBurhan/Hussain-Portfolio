@@ -1,33 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-smooch), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-jetbrains), ui-monospace, "Courier New", monospace;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Courier New", monospace;
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
 
-  --color-paper: #ffffff;
-  --color-card: #e8e8e8;
-  --color-ink: #1c1c1c;
-  --color-body: #595959;
-  /* The reference blue (#5476cc) a shade darker, so small white text passes AA. */
-  --color-blue: #5272c4;
-  --color-sun: #fff34f;
+  --color-cream: #fff4ec;
+  --color-beige: #f6e6d9;
+  --color-ink: #14160d;
+  --color-muted: #5f5b53;
+  --color-faint: #c7bcb1;
+  --color-lime: #d1e030;
+  --color-mint: #9eef80;
+  --color-gold: #fbd535;
+  --color-olive: #3c422e;
+  --color-moss: #9fcd7a;
 }
 
 :root {
-  /* Fluid unit: the design is drawn at 1440px, so sizes scale with the
-     viewport and stop growing once the page reaches its 1600px maximum. */
-  --u: min(1vw, 16px);
-  /* White margin around the page. */
-  --frame: clamp(10px, calc(var(--u) * 2.2), 36px);
+  --gutter: max(20px, 4vw);
+  --header: 70px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header) + 8px);
   }
 
   body {
-    background-color: var(--color-paper);
+    background-color: var(--color-cream);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
   }
@@ -37,49 +39,103 @@
   }
 
   ::selection {
-    background-color: var(--color-sun);
+    background-color: var(--color-lime);
     color: var(--color-ink);
   }
 
-  /* Two-tone ring, visible on white, blue, yellow and ink alike. */
   :focus-visible {
     outline: 3px solid var(--color-ink);
-    outline-offset: 2px;
-    box-shadow: 0 0 0 2px #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-lime);
   }
 
   dialog::backdrop {
-    background: rgb(28 28 28 / 0.6);
+    background: rgb(20 22 13 / 0.72);
   }
 }
 
 @layer components {
-  /* Trims the line box to the capitals, so gaps are the same at every size. */
+  .gutter {
+    padding-inline: var(--gutter);
+  }
+
   .display {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 0.8;
-    text-transform: uppercase;
-    text-box: trim-both cap alphabetic;
-  }
-
-  .copy {
-    font-size: clamp(12px, calc(var(--u) * 1.08), 17px);
-    line-height: 1.65;
-    letter-spacing: 0.01em;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.015em;
     text-transform: uppercase;
   }
 
-  .section-gap {
-    margin-top: clamp(72px, calc(var(--u) * 7), 112px);
+  /* Small monospace label: "// like this". */
+  .note {
+    font-size: 12px;
+    line-height: 1.55;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .panel {
-    padding: clamp(48px, calc(var(--u) * 6), 96px) clamp(20px, calc(var(--u) * 2.8), 45px);
+  .dashed {
+    border-color: var(--color-moss);
+    border-style: dashed;
   }
 
-  /* A heading's button or link that makes its whole card clickable. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.18s,
+      transform 0.18s;
+  }
+
+  /* Buttons lift off the page with a hard shadow; their arrow nudges forward. */
+  .lift:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0 var(--color-ink);
+  }
+  .lift svg {
+    transition: transform 0.18s;
+  }
+  .lift:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Small pills: turn mint and rise a little. */
+  .tag {
+    background-color: var(--color-cream);
+  }
+  .tag:hover {
+    background-color: var(--color-mint);
+    transform: translateY(-2px);
+  }
+
+  /* Round badges ("AI", "&") pulse from cream to ink and lime. */
+  .breathe {
+    border-color: var(--color-ink);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    animation: breathe 5s ease-in-out infinite;
+  }
+
+  /* Highlighter blocks behind words in the manifesto. */
+  .mark {
+    display: inline-block;
+    line-height: 1;
+    padding: 0.06em 0.12em 0.02em;
+    color: var(--color-ink);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* A heading's button that makes its whole card clickable. */
   .stretched::after {
     content: "";
     position: absolute;
@@ -90,9 +146,69 @@
     box-shadow: none;
   }
   .stretched:focus-visible::after {
+    border-radius: inherit;
     outline: 3px solid var(--color-ink);
-    outline-offset: 4px;
-    box-shadow: 0 0 0 4px #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-lime);
+  }
+
+  .ticker {
+    animation: ticker 34s linear infinite;
+  }
+  .ticker-spark {
+    animation: spin 7s linear infinite;
+  }
+
+  /*
+   * Scroll reveal: content rises (or slides in from a side) as it enters the
+   * screen. Only hidden when scripts run, since RevealObserver shows it.
+   * --delay staggers siblings; background-color keeps its own quick timing
+   * so hover colours are never delayed.
+   */
+  .reveal {
+    transition:
+      opacity 0.7s var(--delay, 0s),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+  @media (scripting: enabled) {
+    .reveal:not(.is-in) {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+    .reveal[data-reveal="left"]:not(.is-in) {
+      transform: translate(-64px, 32px);
+    }
+    .reveal[data-reveal="right"]:not(.is-in) {
+      transform: translate(64px, 32px);
+    }
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    border-color: var(--color-ink);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+  50% {
+    border-color: var(--color-lime);
+    background-color: var(--color-ink);
+    color: var(--color-lime);
+  }
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -100,12 +216,24 @@
   html {
     scroll-behavior: auto;
   }
+  .ticker,
+  .ticker-spark,
+  .breathe {
+    animation: none;
+  }
+  .reveal:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+  .lift:hover,
+  .lift:hover svg,
+  .tag:hover {
+    transform: none;
+  }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
 }

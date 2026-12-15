@@ -50,18 +50,18 @@ export function ChatWidget() {
         onKeyDown={(e) => {
           if (e.key === "Escape") close();
         }}
-        className="flex h-[540px] max-h-[calc(100dvh-96px)] w-[min(400px,calc(100vw-24px))] flex-col overflow-hidden bg-paper shadow-2xl ring-1 ring-ink/10"
+        className="flex h-[540px] max-h-[calc(100dvh-96px)] w-[min(400px,calc(100vw-24px))] flex-col overflow-hidden rounded-[20px] border-2 border-ink bg-cream shadow-[6px_6px_0_var(--color-ink)]"
       >
-        <div className="flex items-center justify-between bg-blue px-5 py-5 text-white">
+        <div className="flex items-center justify-between border-b-2 border-ink bg-ink px-5 py-4 text-cream">
           <div>
-            <p className="display tracking-normal text-[32px]">Ask about my work</p>
-            <p className="mt-3 text-xs">AI assistant · answers from my résumé</p>
+            <p className="display text-[28px]">Ask about my work</p>
+            <p className="note mt-1.5 text-[11px]">AI assistant · answers from my résumé</p>
           </div>
           <button
             type="button"
             onClick={close}
             aria-label="Close chat"
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-sun text-ink transition-colors hover:bg-white"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-lime text-ink transition-colors hover:bg-cream"
           >
             <X className="size-4" />
           </button>
@@ -70,13 +70,13 @@ export function ChatWidget() {
         <div className="flex-1 space-y-3 overflow-y-auto scroll-smooth p-4" aria-live="polite">
           {messages.length === 0 && (
             <div className="space-y-2 pt-2">
-              <p className="text-sm text-body">Try one of these:</p>
+              <p className="note text-muted">{"// "}try one of these</p>
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => send(s)}
-                  className="block w-full bg-card px-4 py-3 text-left text-sm font-medium transition-colors hover:bg-sun"
+                  className="block w-full rounded-full border-2 border-ink px-4 py-2.5 text-left text-[13px] font-bold transition-colors hover:bg-lime"
                 >
                   {s}
                 </button>
@@ -87,10 +87,10 @@ export function ChatWidget() {
           {messages.map((m) => (
             <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
-                className={`max-w-[85%] whitespace-pre-wrap px-4 py-2.5 text-sm leading-relaxed ${
+                className={`max-w-[85%] whitespace-pre-wrap rounded-[14px] border-2 border-ink px-4 py-2.5 text-[13px] leading-relaxed ${
                   m.role === "user"
-                    ? "bg-blue text-white"
-                    : "bg-card text-ink"
+                    ? "bg-lime text-ink"
+                    : "bg-beige text-ink"
                 }`}
               >
                 {m.parts.map((part, i) =>
@@ -102,14 +102,14 @@ export function ChatWidget() {
 
           {status === "submitted" && (
             <div className="flex justify-start">
-              <div className="bg-card px-4 py-2.5 text-sm text-body">
+              <div className="rounded-[14px] border-2 border-ink bg-beige px-4 py-2.5 text-[13px] text-muted">
                 <span className="animate-pulse">Thinking…</span>
               </div>
             </div>
           )}
 
           {error && (
-            <p className="border-l-4 border-ink bg-card px-4 py-2.5 text-sm text-ink">
+            <p className="rounded-[14px] border-2 border-ink bg-beige px-4 py-2.5 text-[13px] text-ink">
               The assistant isn&apos;t available right now. Email me instead.
             </p>
           )}
@@ -121,7 +121,7 @@ export function ChatWidget() {
             e.preventDefault();
             send(input);
           }}
-          className="flex gap-2 border-t border-card p-3"
+          className="flex gap-2 border-t-2 border-ink p-3"
         >
           <input
             ref={inputRef}
@@ -129,13 +129,13 @@ export function ChatWidget() {
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask a question…"
             aria-label="Your question"
-            className="min-w-0 flex-1 bg-card px-4 py-2.5 text-base placeholder:text-body sm:text-sm"
+            className="min-w-0 flex-1 rounded-full border-2 border-ink bg-cream px-4 py-2.5 text-base placeholder:text-muted sm:text-[13px]"
           />
           <button
             type="submit"
             disabled={isLoading || !input.trim()}
             aria-label="Send"
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-sun text-ink transition-colors disabled:bg-card disabled:text-body"
+            className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-ink bg-lime text-ink transition-colors disabled:bg-beige disabled:text-muted"
           >
             <ArrowUp className="size-4" />
           </button>
@@ -149,7 +149,7 @@ export function ChatWidget() {
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close chat" : "Ask the AI assistant about me"}
         title={isOpen ? undefined : "Ask about me"}
-        className="grid size-12 place-items-center rounded-full bg-ink md:size-14 text-sun shadow-lg transition-colors hover:bg-sun hover:text-ink"
+        className="grid size-12 place-items-center rounded-full border-2 border-ink bg-lime text-ink shadow-[3px_3px_0_var(--color-ink)] transition-colors hover:bg-ink hover:text-lime md:size-14"
       >
         {isOpen ? <X className="size-6" /> : <MessageCircle className="size-6" />}
       </button>
