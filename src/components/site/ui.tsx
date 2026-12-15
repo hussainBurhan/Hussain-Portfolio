@@ -1,25 +1,47 @@
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
 
-export function SectionTitle({ id, children }: { id?: string; children: ReactNode }) {
+/** The template's long arrow. */
+export function Arrow({ className = "w-6" }: { className?: string }) {
   return (
-    <h2 id={id} className="display text-[clamp(52px,calc(var(--u)*7.2),116px)]">
-      {children}
-    </h2>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`shrink-0 ${className}`}
+    >
+      <path d="M18 8l4 4-4 4M2 12h20" />
+    </svg>
   );
 }
 
-/** Yellow "See details" pill shown over a tile's artwork on hover and focus. */
-export function RevealPill({ label }: { label: string }) {
+/** Numbered section heading with a note on the right and a dashed rule beneath. */
+export function SectionHead({
+  id,
+  index,
+  title,
+  note,
+}: {
+  id: string;
+  index: string;
+  title: string;
+  note?: string;
+}) {
   return (
-    <span
-      aria-hidden
-      className="absolute inset-0 grid place-items-center bg-blue/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-has-focus-visible:opacity-100 pointer-coarse:bg-transparent pointer-coarse:place-items-end pointer-coarse:p-3 pointer-coarse:opacity-100"
-    >
-      <span className="inline-flex items-center gap-2 rounded-full bg-sun px-6 py-3.5 text-ink pointer-coarse:px-4 pointer-coarse:py-3">
-        <span className="display tracking-[0.015em] text-[22px] pointer-coarse:text-[18px]">{label}</span>
-        <ArrowUpRight className="size-4" strokeWidth={2.5} />
-      </span>
-    </span>
+    <div className="dashed flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-2 pb-6">
+      <h2 id={id} className="flex items-end gap-4 md:gap-6">
+        <span className="pb-[0.5em] text-[13px] font-bold">({index})</span>
+        <span className="display text-[clamp(42px,5.5vw,80px)]">{title}</span>
+      </h2>
+      {note && <p className="note text-muted">{note}</p>}
+    </div>
   );
+}
+
+export function Tag({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <span className={`pill tag px-4 py-2 text-[12px] tracking-[0.05em] ${className}`}>{children}</span>;
 }

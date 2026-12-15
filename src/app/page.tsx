@@ -1,33 +1,42 @@
-import { Contact } from "@/components/site/Contact";
 import { Experience } from "@/components/site/Experience";
 import { Hero } from "@/components/site/Hero";
+import { Impact } from "@/components/site/Impact";
 import { Learning } from "@/components/site/Learning";
-import { MoreProjects } from "@/components/site/MoreProjects";
+import { Manifesto } from "@/components/site/Manifesto";
+import { RevealObserver } from "@/components/site/RevealObserver";
+import { MoreWork } from "@/components/site/MoreWork";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { Skills } from "@/components/site/Skills";
-import { Works, WORKS_COUNT } from "@/components/site/Works";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { Stack } from "@/components/site/Stack";
+import { Ticker } from "@/components/site/Ticker";
+import { Work } from "@/components/site/Work";
 import { getPortfolioData } from "@/lib/data";
 
 export default async function Home() {
   const data = await getPortfolioData();
   const { profile } = data;
 
-  const recent = data.projects.filter((p) => p.featured).slice(0, WORKS_COUNT);
-  const others = data.projects.filter((p) => !recent.includes(p));
-  const stats = [...data.stats, { value: String(data.certifications.length), label: "Certifications earned" }];
+  const featured = data.projects.filter((p) => p.featured);
+  const others = data.projects.filter((p) => !p.featured);
+  // data.json lists the newest job first; the earliest start is when the career began.
+  const since = data.experience.at(-1)?.start.split(" ").at(-1) ?? "";
 
   return (
-    <div className="mx-auto max-w-[1600px] p-[var(--frame)]">
+    <>
+      <Ticker />
+      <SiteHeader profile={profile} />
       <main>
-        <Hero profile={profile} />
-        <Skills skills={data.skills} profile={profile} />
-        <Works projects={recent} stats={stats} />
+        <Hero profile={profile} since={since} />
+        <Manifesto intro={profile.intro} />
+        <Stack skills={data.skills} />
+        <Impact stats={data.stats} certifications={data.certifications.length} />
+        <Work projects={featured} />
+        <MoreWork projects={others} />
         <Experience jobs={data.experience} />
-        <MoreProjects projects={others} />
         <Learning education={data.education} programs={data.programs} certifications={data.certifications} />
-        <Contact profile={profile} />
       </main>
       <SiteFooter profile={profile} />
-    </div>
+      <RevealObserver />
+    </>
   );
 }
