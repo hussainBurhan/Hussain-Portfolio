@@ -1,8 +1,5 @@
 import type { Certification, Education, Program } from "@/types";
-import { AgentLoopArt, CertificateArt, DashboardArt, RobotArmArt } from "@/components/art/scenes";
-import { certificationsDetail, educationDetail, programDetail } from "@/lib/details";
-import { DetailTile } from "./DetailTile";
-import { SectionTitle } from "./ui";
+import { SectionHead } from "./ui";
 
 export function Learning({
   education,
@@ -13,53 +10,60 @@ export function Learning({
   programs: Program[];
   certifications: Certification[];
 }) {
-  const degree = education[0];
-  const [agentic, analytics] = programs;
-
   return (
-    <section
-      id="education"
-      aria-labelledby="education-title"
-      className="section-gap panel scroll-mt-4 bg-blue text-white"
-    >
-      <SectionTitle id="education-title">My education</SectionTitle>
+    <section id="learning" aria-labelledby="learning-title" className="gutter border-t-2 border-ink bg-beige py-24 md:py-28">
+      <SectionHead id="learning-title" index="05" title="Always learning" note="// degree, programmes, certificates" />
 
-      <div className="mt-10 flex flex-col gap-12 md:mt-[calc(var(--u)*4.4)] md:flex-row md:items-start md:gap-0">
-        <DetailTile
-          title={degree.degree}
-          caption={`${degree.institution}, ${degree.start}\u2060–\u2060${degree.end}`}
-          detail={educationDetail(education)}
-          art={<RobotArmArt />}
-          artClassName="aspect-square"
-          className="md:w-[24.6%]"
-        />
-        <DetailTile
-          title={agentic.name}
-          caption={agentic.highlights[2]}
-          detail={programDetail(agentic)}
-          art={<AgentLoopArt />}
-          artClassName="aspect-[165/216]"
-          className="max-md:ml-auto max-md:w-[84%] md:ml-[3.7%] md:mt-[14%] md:w-[24.7%]"
-        />
-        <div className="flex flex-col gap-12 md:ml-[3.6%] md:mt-[3.2%] md:w-[43.4%] md:gap-[calc(var(--u)*2.6)]">
-          <DetailTile
-            title={analytics.name}
-            caption={analytics.highlights[0]}
-            detail={programDetail(analytics)}
-            art={<DashboardArt />}
-            artClassName="aspect-[186/144]"
-            className="max-md:w-[84%] md:w-[64%]"
-          />
-          <DetailTile
-            title={`${certifications.length} certifications`}
-            caption={`Including ${certifications[0].name} and ${certifications[1].name}`}
-            detail={certificationsDetail(certifications)}
-            art={<CertificateArt />}
-            artClassName="aspect-[144/113]"
-            className="ml-auto max-md:w-[84%] md:w-[50%]"
-          />
+      <div className="grid gap-x-16 md:grid-cols-2">
+        <div className="reveal">
+          <h3 className="note mt-10 font-bold">Education</h3>
+          <ul className="mt-3">
+            {education.map((e) => (
+              <li key={e.degree} className="dashed flex items-baseline justify-between gap-6 border-b-2 py-5">
+                <div>
+                  <p className="display text-[clamp(26px,2.4vw,34px)] tracking-normal">{e.degree}</p>
+                  <p className="mt-1.5 text-[13px] text-muted">
+                    {e.institution}
+                    {e.note && ` · ${e.note}`}
+                  </p>
+                </div>
+                <p className="note shrink-0 font-bold">
+                  {e.start}–{e.end}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="reveal md:[--delay:0.1s]">
+          <h3 className="note mt-10 font-bold">Programmes</h3>
+          <ul className="mt-3">
+            {programs.map((p) => (
+              <li key={p.name} className="dashed border-b-2 py-5">
+                <p className="display text-[clamp(26px,2.4vw,34px)] tracking-normal">{p.name}</p>
+                <ul className="mt-3 space-y-1.5 text-[13px] leading-[1.6]">
+                  {p.highlights.map((h) => (
+                    <li key={h} className="flex gap-2.5">
+                      <span aria-hidden>✳</span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      <h3 className="note mt-14 font-bold">Certifications ({certifications.length})</h3>
+      <ul className="reveal mt-5 flex flex-wrap gap-2.5">
+        {certifications.map((c) => (
+          <li key={c.name} className="pill tag px-4 py-2.5 text-[12px] tracking-[0.03em]">
+            {c.name}
+            <span className="font-normal normal-case tracking-normal text-muted">{c.issuer}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
