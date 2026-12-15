@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
-import { Inter, Smooch_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Oswald } from "next/font/google";
 import "./globals.css";
 import { ChatWidget } from "@/components/ChatWidget";
 
-const smooch = Smooch_Sans({ subsets: ["latin"], variable: "--font-smooch", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const oswald = Oswald({ subsets: ["latin"], weight: ["700"], variable: "--font-oswald", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-jetbrains", display: "swap" });
+
+export const viewport: Viewport = { themeColor: "#fff4ec" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hussain-portfolio-three.vercel.app"),
@@ -25,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${smooch.variable} ${inter.variable}`}>
-      <body className="font-sans">
+    <html lang="en" className={`${oswald.variable} ${jetbrains.variable}`}>
+      <body className="overflow-x-clip font-mono text-[15px] leading-[1.55]">
         {children}
         <ChatWidget />
       </body>

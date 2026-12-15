@@ -1,37 +1,35 @@
+import type { CSSProperties } from "react";
 import type { Job } from "@/types";
-import { JobArt } from "@/components/art/scenes";
-import { SectionTitle } from "./ui";
+import { SectionHead } from "./ui";
 
 export function Experience({ jobs }: { jobs: Job[] }) {
   // data.json lists the newest job first; the steps read oldest to newest.
   const steps = [...jobs].reverse();
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="section-gap scroll-mt-10">
-      <SectionTitle id="experience-title">My work experience</SectionTitle>
+    <section id="experience" aria-labelledby="experience-title" className="gutter pb-24 md:pb-28">
+      <SectionHead id="experience-title" index="04" title="How I got here" note={`// ${steps.length} companies, oldest first`} />
 
-      <ol className="mt-10 grid gap-x-[2.3%] gap-y-12 sm:grid-cols-2 md:mt-[calc(var(--u)*4.6)] md:grid-cols-4">
+      <ol className="relative mt-14 grid gap-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <span aria-hidden className="dashed absolute inset-x-[12%] top-[85px] hidden border-t-2 lg:block" />
         {steps.map((job, i) => (
-          <li
-            key={job.company}
-            className={i % 2 ? "sm:max-md:mt-14 md:mt-[calc(var(--u)*8.3)]" : undefined}
-          >
-            <div className="relative aspect-[165/185] overflow-hidden max-sm:aspect-[4/3]">
-              <JobArt index={i} />
-            </div>
-            <h3 className="display mt-6 text-[clamp(26px,calc(var(--u)*2.2),35px)] leading-[0.85]">
-              {i + 1}. {job.company}
-            </h3>
-            <p className="copy mt-4 font-medium">
-              {job.role}
-              <span className="block font-normal text-body">
-                {job.start} – {job.end}
-                <span className="block">{job.location}</span>
-              </span>
+          <li key={job.company} style={{ "--delay": `${i * 0.1}s` } as CSSProperties} className="reveal group relative text-center">
+            <span
+              aria-hidden
+              className="display mx-auto grid size-[150px] place-items-center rounded-full border-8 border-ink bg-cream text-[56px] transition-[background-color,rotate,scale] duration-250 group-hover:-rotate-6 group-hover:scale-105 group-hover:bg-lime md:size-[170px] md:text-[64px]"
+            >
+              0{i + 1}
+            </span>
+            <h3 className="display mt-7 text-[24px] tracking-normal">{job.company}</h3>
+            <p className="mt-2 text-[13px] font-bold uppercase tracking-[0.05em]">{job.role}</p>
+            <p className="note mt-1 text-muted">
+              {job.start} – {job.end} · {job.location}
             </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-body">{job.summary}</p>
+            <p className="mx-auto mt-4 max-w-[30ch] text-[13px] leading-[1.6]">{job.summary}</p>
             {job.progression && (
-              <p className="mt-3 text-[15px] leading-relaxed text-body">{job.progression.join(" → ")}</p>
+              <p className="mx-auto mt-3 max-w-[30ch] text-[12px] leading-[1.6] text-muted">
+                {job.progression.join(" → ")}
+              </p>
             )}
           </li>
         ))}
